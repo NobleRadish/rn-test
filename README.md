@@ -1,97 +1,112 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Task App - React Native Assignment
 
-# Getting Started
+A simple task management mobile application built with React Native.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- **Task List Screen**: Display all tasks with their status (Done/Not Done)
+- **Task Detail Screen**: View detailed information about a specific task
+- **Add Task**: Create new tasks with title and description
+- **Toggle Status**: Mark tasks as Done or Not Done
+- **Delete Task**: Remove tasks from the list
+- **Clean UI**: Simple and user-friendly interface
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Project Structure
 
-To start the Metro dev server, run the following command from the root of your React Native project:
-
-```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+```
+rn-test/
+├── App.tsx                          # Main app entry point
+├── src/
+│   ├── context/
+│   │   └── TaskContext.tsx          # Task state management using Context API
+│   ├── navigation/
+│   │   └── AppNavigator.tsx         # Navigation configuration
+│   ├── screens/
+│   │   ├── TaskListScreen.tsx       # Main screen displaying task list
+│   │   ├── TaskDetailScreen.tsx     # Task detail view
+│   │   └── AddTaskScreen.tsx        # Add new task form
+│   └── components/                  # Reusable components (if any)
+├── android/                         # Android native code
+├── ios/                             # iOS native code
+└── package.json                     # Dependencies and scripts
 ```
 
-## Step 2: Build and run your app
+## Tech Stack
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+- **React Native** 0.85.2
+- **TypeScript** for type safety
+- **React Navigation** 6.x for screen navigation
+- **Context API** for state management
+- **Functional Components** with hooks
 
-### Android
+## Prerequisites
 
-```sh
-# Using npm
-npm run android
+Before running this project, make sure you have:
 
-# OR using Yarn
-yarn android
+- **Node.js** (v16 or higher)
+- **npm** or **yarn**
+- **React Native development environment** set up
+  - For iOS: Xcode (macOS only)
+  - For Android: Android Studio with Android SDK
+
+## How to Run
+
+### 1. Install Dependencies
+
+```bash
+npm install
 ```
 
-### iOS
+### 2. iOS Setup (macOS only)
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
+```bash
+cd ios
 bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
 bundle exec pod install
+cd ..
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### 3. Start Metro Bundler
 
-```sh
-# Using npm
+```bash
+npm start
+```
+
+### 4. Run on Device/Simulator
+
+**For iOS:**
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+**For Android:**
+```bash
+npm run android
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Usage
 
-## Step 3: Modify your app
+1. **View Tasks**: The home screen displays all tasks with their current status
+2. **Add Task**: Tap the floating "+" button to add a new task
+3. **View Details**: Tap on any task to see its full details
+4. **Toggle Status**: Tap the checkbox or use the toggle button in detail view
+5. **Delete Task**: Tap the "Delete" button next to any task
 
-Now that you have successfully run the app, let's make changes!
+## Architecture Decisions
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+- **Context API**: Used for global state management instead of Redux for simplicity
+- **React Navigation**: Native stack navigator for smooth screen transitions
+- **TypeScript**: Ensures type safety and better developer experience
+- **Functional Components**: Modern React patterns with hooks
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## Sample Data
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+The app comes with 2 sample tasks to demonstrate functionality:
+- Sample Task 1 (Not Done)
+- Sample Task 2 (Done)
 
-## Congratulations! :tada:
+## Notes
 
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- All data is stored in memory (no persistence)
+- The app supports both light and dark mode system themes
+- Clean and minimal UI design focused on usability
